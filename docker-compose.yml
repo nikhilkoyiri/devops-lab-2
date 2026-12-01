@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  web-app:
+    build: ./app
+    container_name: lab2-web-app
+    ports:
+      - "5000:5000"
+    volumes:
+      - app_named_vol:/data
+      - ./bind-mount-logs:/app/host-logs
+    networks:
+      - lab2-custom-net
+    depends_on:
+      - redis-cache
+
+  redis-cache:
+    image: redis:alpine
+    container_name: lab2-redis
+    networks:
+      - lab2-custom-net
+
+volumes:
+  app_named_vol:
+
+networks:
+  lab2-custom-net:
+    driver: bridge
